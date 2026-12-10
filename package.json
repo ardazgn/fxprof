@@ -1,0 +1,24 @@
+{
+  "name": "fxprof",
+  "version": "0.1.0",
+  "description": "Read FiveM profiler (profiler saveJSON) files in your browser: per-resource costs, flame chart, A/B compare, shareable summaries.",
+  "license": "MIT",
+  "author": "Arda Ozgun",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run clean && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "sample": "node scripts/make-sample.ts",
+    "clean": "node scripts/clean.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "~5.9.0",
+    "vite": "^8.0.0",
+    "vitest": "^5.0.0"
+  }
+}

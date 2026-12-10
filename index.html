@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>fxprof · FiveM profiler analyzer</title>
+    <meta name="description" content="Drop a FiveM profiler JSON (profiler saveJSON) and see per-resource tick cost, a flame chart, top events and A/B comparisons. Runs entirely in your browser." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        var t = localStorage.getItem('fxprof.theme');
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="fxprof home"><span class="brand-mark" aria-hidden="true"></span>fxprof</a>
+      <span class="tagline">FiveM profiler analyzer</span>
+      <span class="spacer"></span>
+      <button id="share-btn" class="btn" type="button" disabled title="Copy a link with the aggregated summary (not the file)">Share</button>
+      <button id="theme-toggle" class="btn" type="button">Dark</button>
+      <a class="btn ghost" href="https://github.com/ardazgn/fxprof" rel="noopener" target="_blank">GitHub</a>
+    </header>
+    <main id="app"></main>
+    <footer class="footer">
+      Runs entirely in your browser. Nothing is uploaded. · MIT licensed · Not affiliated with Cfx.re
+    </footer>
+    <div id="busy" class="busy" hidden></div>
+    <div id="drop-overlay" class="drop-overlay" hidden></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
